@@ -2,7 +2,7 @@
 import { formatHm, parseHm, resizePhase, shiftBlocks, type Block, type LocalDate } from '@salon/engine';
 import { useEffect, useRef, useState } from 'react';
 import { api, errorMessage } from '../lib/api';
-import { dateLong, euro, priceText, formatPhone } from '../lib/format';
+import { dateLong, euro, priceText, formatPhone, intlLocale } from '../lib/format';
 import { Link } from 'react-router';
 import { useT } from '../lib/i18n';
 import { useLabels } from '../lib/labels';
@@ -88,7 +88,7 @@ export function AppointmentPanel(p: {
       <div className="row small" style={{ marginBottom: 8 }}>
         <span className={`badge ${a.status === 'confirmed' ? 'ac' : a.status === 'requested' || a.status === 'discuss' ? 'warn' : ''}`}>{t(`ui.status.${a.status}`)}</span>
         {a.customer.noShowCount > 0 && <span className="badge danger">{t('staff.noShows', { n: a.customer.noShowCount })}</span>}
-        {a.expiresAt && a.status === 'requested' && <span className="badge">{t('staff.expires', { time: new Date(a.expiresAt).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) })}</span>}
+        {a.expiresAt && a.status === 'requested' && <span className="badge">{t('staff.expires', { time: new Date(a.expiresAt).toLocaleString(intlLocale(), { dateStyle: 'short', timeStyle: 'short' }) })}</span>}
       </div>
       <div className="row small">
         {a.customer.phone && <a className="btn" href={`tel:${a.customer.phone}`}>📞 {formatPhone(a.customer.phone)}</a>}
@@ -122,13 +122,13 @@ export function AppointmentPanel(p: {
           <h3>{t('staff.dateTime')}</h3>
           <div className="row">
             <input type="date" aria-label="Datum" value={date} onChange={(e) => setDate(e.target.value)} style={{ flex: '1 1 140px' }} />
-            <input type="time" aria-label="Startzeit" step={300} value={time} onChange={(e) => setTime(e.target.value)} style={{ flex: '1 1 110px' }} />
-            <button type="button" className="btn" onClick={() => /^\d\d:\d\d$/.test(time) && move(shiftBlocks(a.blocks, parseHm(time) - a.start), date, 'Datum/Zeit')}>{t('staff.apply')}</button>
+            <input type="time" aria-label={t('staff.misc.startTime')} step={300} value={time} onChange={(e) => setTime(e.target.value)} style={{ flex: '1 1 110px' }} />
+            <button type="button" className="btn" onClick={() => /^\d\d:\d\d$/.test(time) && move(shiftBlocks(a.blocks, parseHm(time) - a.start), date, t('staff.misc.dateTime'))}>{t('staff.apply')}</button>
           </div>
           <div className="stepper" style={{ marginTop: 8 }}>
             <span style={{ minWidth: 60 }}>{t('staff.start')}</span>
             {[-15, -5, 5, 15].map((m) => (
-              <button key={m} type="button" className="btn" aria-label={`${m > 0 ? '+' : '−'}${Math.abs(m)}: ${t(m < 0 ? 'staff.earlier' : 'staff.later', { n: Math.abs(m) })}`} onClick={() => move(shiftBlocks(a.blocks, m), a.date, 'Verschieben')}>
+              <button key={m} type="button" className="btn" aria-label={`${m > 0 ? '+' : '−'}${Math.abs(m)}: ${t(m < 0 ? 'staff.earlier' : 'staff.later', { n: Math.abs(m) })}`} onClick={() => move(shiftBlocks(a.blocks, m), a.date, t('staff.misc.move'))}>
                 {m > 0 ? '+' : '−'}{Math.abs(m)}
               </button>
             ))}
@@ -138,7 +138,7 @@ export function AppointmentPanel(p: {
               <span>{L.phase(b.phase, a.serviceId)} · <b>{b.end - b.start}′</b></span>
               <span className="stepper">
                 {[-15, -5, 5, 15].map((m) => (
-                  <button key={m} type="button" className="btn" aria-label={`${m > 0 ? '+' : '−'}${Math.abs(m)}: ${t(m < 0 ? 'staff.shorter' : 'staff.longer', { phase: L.phase(b.phase, a.serviceId), n: Math.abs(m) })}`} onClick={() => move(resizePhase(a.blocks, i, m, 5), a.date, 'Dauer ändern')}>
+                  <button key={m} type="button" className="btn" aria-label={`${m > 0 ? '+' : '−'}${Math.abs(m)}: ${t(m < 0 ? 'staff.shorter' : 'staff.longer', { phase: L.phase(b.phase, a.serviceId), n: Math.abs(m) })}`} onClick={() => move(resizePhase(a.blocks, i, m, 5), a.date, t('staff.misc.resize'))}>
                     {m > 0 ? '+' : '−'}{Math.abs(m)}
                   </button>
                 ))}

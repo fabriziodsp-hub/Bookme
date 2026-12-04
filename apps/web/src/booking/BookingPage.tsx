@@ -1,5 +1,4 @@
 import { addDays, daysBetween, findService, formatHm, offeredServices, startOfWeek, type LocalDate, type Minute, type Selection } from '@salon/engine';
-import { de } from '@salon/i18n';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { DurationBar } from '../components/DurationBar';
@@ -175,7 +174,7 @@ export function BookingPage() {
                 <button key={s.id} type="button" role="radio" className="svc" aria-checked={serviceId === s.id} onClick={() => (setServiceId(s.id), setVariant(undefined), setFinish(false), setSlot(null))}>
                   <span>{L.service(s.id)}</span>
                   <small>
-                    {(de.serviceInfo as Record<string, string>)[s.id] && <>{(de.serviceInfo as Record<string, string>)[s.id]}<br /></>}
+                    {t.has(`serviceInfo.${s.id}`) && <>{t(`serviceInfo.${s.id}`)}<br /></>}
                     {L.hint(s, audience)}
                     {p && <><br />{priceText(p)}</>}
                     {s.adultOnly && <><br />{t('ui.under16Short')}</>}

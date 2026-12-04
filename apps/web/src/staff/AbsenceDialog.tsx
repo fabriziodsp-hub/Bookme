@@ -2,7 +2,7 @@ import { formatHm, parseHm, type LocalDate } from '@salon/engine';
 import { useState, type FormEvent } from 'react';
 import { Dialog } from '../components/Dialog';
 import { api, ApiError, errorMessage } from '../lib/api';
-import { dateLong } from '../lib/format';
+import { dateLong, intlLocale } from '../lib/format';
 import { useT } from '../lib/i18n';
 import { useStylists } from './hooks';
 import type { Absence } from '../lib/types';
@@ -55,7 +55,7 @@ export function AbsenceDialog(p: { date: LocalDate; stylistId: string; existing:
       p.onDone();
     } catch (err) {
       const list = err instanceof ApiError ? (err.details as { appointments?: { refCode: string; startAt: string }[] } | undefined)?.appointments : undefined;
-      setError(`${errorMessage(err)}${list?.length ? ' ' + list.map((x) => `${x.refCode} (${new Date(x.startAt).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })})`).join(', ') : ''}`);
+      setError(`${errorMessage(err)}${list?.length ? ' ' + list.map((x) => `${x.refCode} (${new Date(x.startAt).toLocaleString(intlLocale(), { dateStyle: 'short', timeStyle: 'short' })})`).join(', ') : ''}`);
     }
   }
   return (
@@ -74,21 +74,21 @@ export function AbsenceDialog(p: { date: LocalDate; stylistId: string; existing:
             {(['vacation', 'sick', 'training', 'other'] as const).map((k) => <option key={k} value={k}>{t(`absenceKind.${k}`)}</option>)}
           </select>
         </div>
-        <label className="check"><input type="checkbox" checked={allDay} onChange={(e) => setAllDay(e.target.checked)} /> <span>Ganztägig</span></label>
+        <label className="check"><input type="checkbox" checked={allDay} onChange={(e) => setAllDay(e.target.checked)} /> <span>{t('staff.misc.allDay')}</span></label>
         <div className="row">
           <div className="field" style={{ flex: '1 1 140px' }}>
             <label htmlFor="ab-fd">{t('staff.from')}</label>
             <input id="ab-fd" type="date" value={from.date} onChange={(e) => setFrom({ ...from, date: e.target.value })} />
-            {!allDay && <input aria-label={`${t('staff.from')} Uhrzeit`} type="time" step={300} value={from.time} onChange={(e) => setFrom({ ...from, time: e.target.value })} />}
+            {!allDay && <input aria-label={`${t('staff.from')} ${t('staff.misc.time')}`} type="time" step={300} value={from.time} onChange={(e) => setFrom({ ...from, time: e.target.value })} />}
           </div>
           <div className="field" style={{ flex: '1 1 140px' }}>
             <label htmlFor="ab-td">{t('staff.to')}</label>
             <input id="ab-td" type="date" value={to.date} onChange={(e) => setTo({ ...to, date: e.target.value })} />
-            {!allDay && <input aria-label={`${t('staff.to')} Uhrzeit`} type="time" step={300} value={to.time} onChange={(e) => setTo({ ...to, time: e.target.value })} />}
+            {!allDay && <input aria-label={`${t('staff.to')} ${t('staff.misc.time')}`} type="time" step={300} value={to.time} onChange={(e) => setTo({ ...to, time: e.target.value })} />}
           </div>
         </div>
         <div className="field">
-          <label htmlFor="ab-note">Notiz</label>
+          <label htmlFor="ab-note">{t('staff.misc.note')}</label>
           <input id="ab-note" type="text" maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />
         </div>
         {error && <p className="notice error" role="alert">{error}</p>}

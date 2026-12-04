@@ -176,7 +176,7 @@ export function NewAppointmentDialog(p: { date: LocalDate; stylistId: string; st
             </select>
           </div>
           <div className="field" style={{ flex: '1 1 140px' }}>
-            <label htmlFor="na-date">Datum</label>
+            <label htmlFor="na-date">{t('ui.date')}</label>
             <input id="na-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} required />
           </div>
           <div className="field" style={{ flex: '1 1 100px' }}>

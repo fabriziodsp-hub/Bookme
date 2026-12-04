@@ -72,7 +72,7 @@ export function WorkHoursDialog({ stylist, date, onClose, onDone }: { stylist: S
                           <input type="time" step={300} aria-label={`${name} ${t('ui.break')} ${bi + 1} ${t('staff.wh.start')}`} value={b[0]} onChange={(e) => set(d, { ...w, breaks: w.breaks.map((x, j) => (j === bi ? [e.target.value, x[1]] : x)) as [string, string][] })} style={{ width: 120 }} />
                           –
                           <input type="time" step={300} aria-label={`${name} ${t('ui.break')} ${bi + 1} ${t('staff.wh.end')}`} value={b[1]} onChange={(e) => set(d, { ...w, breaks: w.breaks.map((x, j) => (j === bi ? [x[0], e.target.value] : x)) as [string, string][] })} style={{ width: 120 }} />
-                          <button type="button" className="btn" aria-label={`${name} ${t('ui.break')} ${bi + 1} entfernen`} onClick={() => set(d, { ...w, breaks: w.breaks.filter((_, j) => j !== bi) })}>✕</button>
+                          <button type="button" className="btn" aria-label={t('staff.misc.removeBreak', { name, n: bi + 1 })} onClick={() => set(d, { ...w, breaks: w.breaks.filter((_, j) => j !== bi) })}>✕</button>
                         </span>
                       ))}
                       <button type="button" className="btn" onClick={() => set(d, { ...w, breaks: [...w.breaks, ['12:00', '12:30']] })}>{t('staff.addBreak')}</button>
@@ -136,7 +136,7 @@ export function NoteDialog({ stylistId, date, onClose, onDone }: { stylistId: st
         </div>
         <div className="row">
           <div className="field" style={{ flex: '1 1 140px' }}>
-            <label htmlFor="nt-date">Datum</label>
+            <label htmlFor="nt-date">{t('ui.date')}</label>
             <input id="nt-date" type="date" value={d} onChange={(e) => setD(e.target.value)} required />
           </div>
           <div className="field" style={{ flex: '1 1 100px' }}>

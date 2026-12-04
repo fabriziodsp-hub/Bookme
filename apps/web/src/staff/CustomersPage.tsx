@@ -84,7 +84,7 @@ export function CustomersPage({ owner }: { owner: boolean }) {
         ) : r.error ? (
           <p className="notice error" role="alert">{errorMessage(r.error)}</p>
         ) : !list.length ? (
-          <p className="muted">{term ? 'Keine Treffer.' : t('staff.customers.empty')}</p>
+          <p className="muted">{term ? t('staff.misc.noHits') : t('staff.customers.empty')}</p>
         ) : (
           list.map((c, i) => {
             const letter = initial(c.lastName || c.firstName);

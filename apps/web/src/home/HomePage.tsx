@@ -4,7 +4,6 @@
  * owner's own texts; empty texts hide their section. No third-party embeds (map = plain link).
  */
 import { addDays, durationRange, parseHm, weekdayOf, WEEKDAYS, type Audience, type Service } from '@salon/engine';
-import { de } from '@salon/i18n';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { priceFromFor } from '../lib/booking';
@@ -69,7 +68,7 @@ function ServiceCard({ s }: { s: Service }) {
   const min = Math.min(...ranges.map((r) => r.min));
   const max = Math.max(...ranges.map((r) => r.max));
   const price = priceText(priceFromFor(salon.prices, s.id));
-  const info = (de.serviceInfo as Record<string, string>)[s.id];
+  const info = t.has(`serviceInfo.${s.id}`) ? t(`serviceInfo.${s.id}`) : null;
   // The whole card starts the booking with this service (D-065).
   return (
     <li className="h-svc">

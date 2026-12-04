@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { api, errorMessage } from '../lib/api';
-import { dateLong, hm, priceText, formatPhone } from '../lib/format';
+import { dateLong, hm, priceText, formatPhone, intlLocale } from '../lib/format';
 import { useT } from '../lib/i18n';
 import type { Appointment } from '../lib/types';
 import { useInvalidateCalendar, useStylists } from './hooks';
@@ -57,7 +57,7 @@ function RequestItem({ a, onDone }: { a: Appointment; onDone: (msg: string) => v
         <p className="small muted" style={{ margin: 0 }}>
           {[a.customer.phone && formatPhone(a.customer.phone), a.customer.email].filter(Boolean).join(' · ')}
           {a.customer.noShowCount > 0 && <> · <span className="badge danger">{t('staff.noShows', { n: a.customer.noShowCount })}</span></>}
-          {a.expiresAt && <> · {t('staff.expires', { time: new Date(a.expiresAt).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) })}</>}
+          {a.expiresAt && <> · {t('staff.expires', { time: new Date(a.expiresAt).toLocaleString(intlLocale(), { dateStyle: 'short', timeStyle: 'short' }) })}</>}
         </p>
         {a.colorNotes && <p className="small">„{a.colorNotes}“</p>}
         {a.needsReassign && (

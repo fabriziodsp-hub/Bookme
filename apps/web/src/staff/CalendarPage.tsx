@@ -221,13 +221,10 @@ export function CalendarPage({ me }: { me: StaffUser }) {
   const validate = useCallback(
     (a: Appointment, blocks: Block[], d: LocalDate, stylistId: string) => {
       const v = checkPlacement({ config: cfg, date: d, blocks, occupancy: occupancy(stylistId, d, a.id), mode: 'staff', service: findService(cfg, a.serviceId) });
-      const reason: Record<string, string> = {
-        IN_BREAK: 'in der Pause', OUTSIDE_HOURS: 'außerhalb der Öffnungszeiten', CLOSED: 'geschlossen',
-        OVERLAPS_BUSY: 'Zeit belegt', IN_ABSENCE: 'Abwesenheit', PHASE_TOO_SHORT: 'Phase zu kurz', SMALL_GAP: 'zu kleine Lücke', OFF_GRID: 'nicht im 5-Min.-Raster',
-      };
-      return { ok: v.length === 0, reason: [...new Set(v.map((x) => reason[x.code] ?? x.code))].join(', ') };
+      const why = (code: string) => (t.has(`staff.why.${code}`) ? t(`staff.why.${code}`) : code);
+      return { ok: v.length === 0, reason: [...new Set(v.map((x) => why(x.code)))].join(', ') };
     },
-    [cfg, occupancy],
+    [cfg, occupancy, t],
   );
 
   // ---------- server updates + undo ----------
@@ -318,7 +315,7 @@ export function CalendarPage({ me }: { me: StaffUser }) {
         const next = { ...d, dm, col, dropDay, blocks, valid: v.ok, reason: v.reason };
         dragRef.current = next;
         setDrag(next);
-        if (blocks) setStatus(`${formatHm(blocks[0]!.start)}–${formatHm(blocks.at(-1)!.end)} Uhr${dropDay ? ` · ${dateLong(dropDay)}` : ''}${v.ok ? '' : ` · ${t('staff.invalid')}: ${v.reason}`}`);
+        if (blocks) setStatus(`${t('ui.atTime', { time: `${formatHm(blocks[0]!.start)}–${formatHm(blocks.at(-1)!.end)}` })}${dropDay ? ` · ${dateLong(dropDay)}` : ''}${v.ok ? '' : ` · ${t('staff.invalid')}: ${v.reason}`}`);
       });
     };
     const onUp = () => {
@@ -335,7 +332,7 @@ export function CalendarPage({ me }: { me: StaffUser }) {
         setStatus(`${t('staff.invalid')}: ${d.reason}`);
         return;
       }
-      void applyChange(a, { date: targetDate, blocks: d.blocks, stylistId: d.col.stylistId }, d.mode === 'move' ? 'Verschieben' : 'Dauer ändern');
+      void applyChange(a, { date: targetDate, blocks: d.blocks, stylistId: d.col.stylistId }, d.mode === 'move' ? t('staff.misc.move') : t('staff.misc.resize'));
     };
     const onCancel = () => {
       dragRef.current = null;
@@ -360,7 +357,7 @@ export function CalendarPage({ me }: { me: StaffUser }) {
       const blocks = shiftBlocks(a.blocks, delta);
       const v = validate(a, blocks, a.date, a.stylistId);
       if (!v.ok) return setStatus(`${t('staff.invalid')}: ${v.reason}`);
-      void applyChange(a, { date: a.date, blocks, stylistId: a.stylistId }, 'Verschieben');
+      void applyChange(a, { date: a.date, blocks, stylistId: a.stylistId }, t('staff.misc.move'));
     }
   };
 
@@ -476,8 +473,8 @@ export function CalendarPage({ me }: { me: StaffUser }) {
         </span>
         {a.status !== 'completed' && a.status !== 'no_show' && (
           <>
-            <span className="grip" aria-hidden="true" title="Ziehen zum Verschieben" onPointerDown={(e) => startDrag(e, a, col, 'move', i)} onClick={(e) => e.stopPropagation()}>⠿</span>
-            <span className="rz" aria-hidden="true" title="Ziehen für die Dauer" onPointerDown={(e) => startDrag(e, a, col, 'resize', i)} onClick={(e) => e.stopPropagation()} />
+            <span className="grip" aria-hidden="true" title={t('staff.misc.dragMove')} onPointerDown={(e) => startDrag(e, a, col, 'move', i)} onClick={(e) => e.stopPropagation()}>⠿</span>
+            <span className="rz" aria-hidden="true" title={t('staff.misc.dragResize')} onPointerDown={(e) => startDrag(e, a, col, 'resize', i)} onClick={(e) => e.stopPropagation()} />
           </>
         )}
       </div>
@@ -494,12 +491,12 @@ export function CalendarPage({ me }: { me: StaffUser }) {
             <button type="button" className="btn" aria-expanded={drawer} aria-controls="cal-drawer" onClick={() => setDrawer(true)}>
               <span aria-hidden="true">☰ </span>{t('staff.cal.menu')}
             </button>
-            <div className="seg" role="group" aria-label="Ansicht">
+            <div className="seg" role="group" aria-label={t('staff.misc.viewGroup')}>
               <button type="button" aria-pressed={mode === 'mine'} disabled={!me.stylistId} onClick={() => setMode('mine')}>{t('staff.myDay')}</button>
               <button type="button" aria-pressed={mode === 'team'} onClick={() => (setMode('team'), setRange('day'))}>{t('staff.team')}</button>
             </div>
             {mode === 'mine' && (
-              <div className="seg" role="group" aria-label="Zeitraum">
+              <div className="seg" role="group" aria-label={t('staff.misc.rangeGroup')}>
                 <button type="button" aria-pressed={range === 'day'} onClick={() => setRange('day')}>{t('staff.day')}</button>
                 <button type="button" aria-pressed={range === 'week'} onClick={() => setRange('week')}>{t('staff.week')}</button>
               </div>
@@ -546,12 +543,12 @@ export function CalendarPage({ me }: { me: StaffUser }) {
       ) : (
         <>
           <div className="toolbar">
-            <div className="seg" role="group" aria-label="Ansicht">
+            <div className="seg" role="group" aria-label={t('staff.misc.viewGroup')}>
               <button type="button" aria-pressed={mode === 'mine'} disabled={!me.stylistId} onClick={() => setMode('mine')}>{t('staff.myDay')}</button>
               <button type="button" aria-pressed={mode === 'team'} onClick={() => (setMode('team'), setRange('day'))}>{t('staff.team')}</button>
             </div>
             {mode === 'mine' && (
-              <div className="seg" role="group" aria-label="Zeitraum">
+              <div className="seg" role="group" aria-label={t('staff.misc.rangeGroup')}>
                 <button type="button" aria-pressed={range === 'day'} onClick={() => setRange('day')}>{t('staff.day')}</button>
                 <button type="button" aria-pressed={range === 'week'} onClick={() => setRange('week')}>{t('staff.week')}</button>
               </div>
@@ -565,7 +562,7 @@ export function CalendarPage({ me }: { me: StaffUser }) {
             <button type="button" className="btn" disabled={!redoStack.length} onClick={() => runUndo('redo')} aria-label={t('staff.redo')}>↷ <span className="hide-s">{t('staff.redo')}</span></button>
             {owner && <button type="button" className="btn" onClick={() => (setDrawer(false), setDialog('absence'))}>{t('staff.newAbsence')}</button>}
             <details className="help">
-              <summary className="btn ghost">Hilfe</summary>
+              <summary className="btn ghost">{t('staff.misc.help')}</summary>
               <p className="muted">{t('staff.help')}</p>
             </details>
             <button type="button" className="btn primary fab-m" onClick={() => setDialog('new')}>+ {t('staff.newAppointment')}</button>
@@ -581,7 +578,7 @@ export function CalendarPage({ me }: { me: StaffUser }) {
         </>
       )}
 
-      <div className="strip" role="group" aria-label="Woche" ref={stripRef}>
+      <div className="strip" role="group" aria-label={t('staff.misc.weekGroup')} ref={stripRef}>
         {week.map((d) => {
           const n = (data?.appointments ?? []).filter((a) => a.date === d && ACTIVE.has(a.status) && (mode === 'team' || a.stylistId === mineId)).length;
           const openDay = !!dayHours(d);
@@ -776,6 +773,7 @@ function useMedia(q: string) {
 
 /** Side drawer of the full-screen calendar (D-069): modal, focus inside, Escape and backdrop close it. */
 function Drawer({ id, title, onClose, children }: { id: string; title: string; onClose: () => void; children: React.ReactNode }) {
+  const t = useT();
   const ref = useRef<HTMLElement>(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -802,7 +800,7 @@ function Drawer({ id, title, onClose, children }: { id: string; title: string; o
         <div className="row" style={{ marginBottom: 8 }}>
           <h2 style={{ margin: 0 }}>{title}</h2>
           <span className="spacer" />
-          <button type="button" className="btn" aria-label="Menü schließen" onClick={onClose}>✕</button>
+          <button type="button" className="btn" aria-label={t('staff.misc.closeMenu')} onClick={onClose}>✕</button>
         </div>
         {children}
       </aside>
