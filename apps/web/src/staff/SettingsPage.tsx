@@ -210,7 +210,7 @@ function Prices() {
           </tbody>
         </table>
       </div>
-      <p className="muted small">Leere Felder = kein Preis angezeigt. Preise dienen nur der Information; in der App wird nichts bezahlt.</p>
+      <p className="muted small">{t('staff.misc.pricesNote')}</p>
       <div className="row"><button type="button" className="btn primary" onClick={save}>{t('staff.save')}</button>{msg && <span role="status">{msg}</span>}</div>
     </section>
   );
@@ -263,7 +263,7 @@ function Hours() {
                     <input type="time" step={300} aria-label={`${name} Pause ${bi + 1} Beginn`} value={b[0]} onChange={(e) => upd(d, { ...h, breaks: h.breaks.map((x, j) => (j === bi ? [e.target.value, x[1]] : x)) as [string, string][] })} style={{ width: 120 }} />
                     –
                     <input type="time" step={300} aria-label={`${name} Pause ${bi + 1} Ende`} value={b[1]} onChange={(e) => upd(d, { ...h, breaks: h.breaks.map((x, j) => (j === bi ? [x[0], e.target.value] : x)) as [string, string][] })} style={{ width: 120 }} />
-                    <button type="button" className="btn" aria-label={`${name} Pause ${bi + 1} entfernen`} onClick={() => upd(d, { ...h, breaks: h.breaks.filter((_, j) => j !== bi) })}>✕</button>
+                    <button type="button" className="btn" aria-label={t('staff.misc.removeBreak', { name, n: bi + 1 })} onClick={() => upd(d, { ...h, breaks: h.breaks.filter((_, j) => j !== bi) })}>✕</button>
                   </span>
                 ))}
                 <button type="button" className="btn" onClick={() => upd(d, { ...h, breaks: [...h.breaks, ['12:00', '13:00']] })}>{t('staff.addBreak')}</button>
@@ -278,7 +278,7 @@ function Hours() {
           <ul>{conflicts.map((c) => <li key={c.refCode}>{dateLong(c.date)}, {hm(c.start)} – {c.customer} ({c.refCode})</li>)}</ul>
         </div>
       )}
-      {conflicts && conflicts.length === 0 && <p className="muted small">Keine Konflikte.</p>}
+      {conflicts && conflicts.length === 0 && <p className="muted small">{t('staff.misc.noConflicts')}</p>}
       <div className="row">
         <button type="button" className="btn" onClick={() => send(true)}>{t('staff.preview')}</button>
         <button type="button" className="btn primary" onClick={() => send(false)}>{t('staff.save')}</button>
@@ -304,17 +304,17 @@ function ThemePicker() {
       setMsg(errorMessage(e));
     }
   };
-  const presetNames: Record<Preset, string> = { dark: 'Dunkel', light: 'Hell', warm: 'Warm', contrast: 'Kontrast' };
-  const accentNames: Record<Accent, string> = { emerald: 'Smaragd', violet: 'Violett', rose: 'Rosé', amber: 'Bernstein', sky: 'Himmelblau', slate: 'Schiefer' };
+  const presetNames: Record<Preset, string> = { dark: t('staff.preset.dark'), light: t('staff.preset.light'), warm: t('staff.preset.warm'), contrast: t('staff.preset.contrast') };
+  const accentNames: Record<Accent, string> = { emerald: t('staff.accentName.emerald'), violet: t('staff.accentName.violet'), rose: t('staff.accentName.rose'), amber: t('staff.accentName.amber'), sky: t('staff.accentName.sky'), slate: t('staff.accentName.slate') };
   return (
     <section className="card" aria-labelledby="th-h">
       <h2 id="th-h">{t('staff.theme')}</h2>
-      <div className="chips" role="radiogroup" aria-label="Stil">
+      <div className="chips" role="radiogroup" aria-label={t('staff.misc.style')}>
         {(Object.keys(presetNames) as Preset[]).map((p) => (
           <button key={p} type="button" role="radio" className="chip" aria-checked={preset === p} onClick={() => setPreset(p)}>{presetNames[p]}</button>
         ))}
       </div>
-      <div className="chips" role="radiogroup" aria-label="Akzentfarbe" style={{ marginTop: 8 }}>
+      <div className="chips" role="radiogroup" aria-label={t('staff.misc.accent')} style={{ marginTop: 8 }}>
         {(Object.keys(ACCENTS) as Accent[]).map((a) => (
           <button key={a} type="button" role="radio" className="chip" aria-checked={accent === a} onClick={() => setAccent(a)}>
             <span aria-hidden="true" style={{ width: 16, height: 16, borderRadius: 8, background: ACCENTS[a].light.ac, display: 'inline-block' }} />
@@ -350,10 +350,10 @@ function Team({ me }: { me: StaffUser }) {
       {(q.data?.staff ?? []).map((s) => (
         <div key={s.id} className="list-item">
           <span aria-hidden="true" style={{ width: 14, height: 14, borderRadius: 7, background: s.color, marginTop: 4 }} />
-          <span style={{ flex: 1 }}>{s.displayName} <span className="muted small">{s.email ?? '–'}{s.username ? ` · ${t('staff.username')}: ${s.username}` : ''} · {s.role === 'owner' ? t('staff.owner') : t('staff.stylistRole')}{s.active ? '' : ' · inaktiv'}</span></span>
+          <span style={{ flex: 1 }}>{s.displayName} <span className="muted small">{s.email ?? '–'}{s.username ? ` · ${t('staff.username')}: ${s.username}` : ''} · {s.role === 'owner' ? t('staff.owner') : t('staff.stylistRole')}{s.active ? '' : ` · ${t('staff.misc.inactive')}`}</span></span>
           {s.email && <UsernameEdit id={s.id} name={s.displayName} current={s.username} onSaved={() => void q.refetch()} />}
           <PublicToggle id={s.id} name={s.displayName} show={s.showPublic} publicName={s.publicName} onSaved={() => void q.refetch()} />
-          <button type="button" className="btn" onClick={async () => { await api(`/staff/admin/staff/${s.id}/active`, { method: 'POST', body: { active: !s.active } }); void q.refetch(); }}>{s.active ? 'Deaktivieren' : 'Aktivieren'}</button>
+          <button type="button" className="btn" onClick={async () => { await api(`/staff/admin/staff/${s.id}/active`, { method: 'POST', body: { active: !s.active } }); void q.refetch(); }}>{s.active ? t('staff.misc.deactivate') : t('staff.misc.activate')}</button>
           {s.id !== me.stylistId && (
             <button type="button" className="btn danger" aria-label={`${t('staff.del.button')}: ${s.displayName}`} onClick={() => setDel({ id: s.id, displayName: s.displayName })}>{t('staff.del.button')}</button>
           )}

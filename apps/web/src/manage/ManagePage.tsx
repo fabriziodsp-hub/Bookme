@@ -8,7 +8,7 @@ import { AddToCalendar } from '../components/AddToCalendar';
 import { Dialog } from '../components/Dialog';
 import { DurationBar } from '../components/DurationBar';
 import { api, errorMessage } from '../lib/api';
-import { dateLong, hm, priceText } from '../lib/format';
+import { dateLong, hm, intlLocale, priceText } from '../lib/format';
 import { useT } from '../lib/i18n';
 import { useSalon } from '../lib/salon';
 import type { DayAvailability, PublicAppointment } from '../lib/types';
@@ -58,8 +58,8 @@ export function ManagePage() {
         <h1 id="m-h">{t('ui.manage.title')}</h1>
         <p><span className={`badge ${statusClass}`} role="status">{t(`ui.status.${a.status}`)}</span></p>
         <dl className="kv">
-          <dt>Termin</dt>
-          <dd><strong>{dateLong(a.date)}, {hm(a.start)} Uhr</strong> · {t('ui.endApprox', { time: hm(a.end) })}</dd>
+          <dt>{t('ui.appointment')}</dt>
+          <dd><strong>{dateLong(a.date)}, {t('ui.atTime', { time: hm(a.start) })}</strong> · {t('ui.endApprox', { time: hm(a.end) })}</dd>
           <dt>{t('ui.step.service')}</dt>
           <dd>{a.serviceLabel}</dd>
           {a.price && (<><dt>{t('ui.price')}</dt><dd>{priceText(a.price)}{a.price.birthdayDiscount && ` – ${t('ui.birthdayPrice')}`}</dd></>)}
@@ -86,7 +86,7 @@ export function ManagePage() {
         <section className="card">
           {a.canChange ? (
             <>
-              <p className="muted small">{t('ui.manage.cutoff', { time: new Date(a.cutoffAt).toLocaleString('de-DE', { timeZone: salon.config.timeZone, dateStyle: 'full', timeStyle: 'short' }) })}</p>
+              <p className="muted small">{t('ui.manage.cutoff', { time: new Date(a.cutoffAt).toLocaleString(intlLocale(), { timeZone: salon.config.timeZone, dateStyle: 'full', timeStyle: 'short' }) })}</p>
               <div className="row">
                 <button type="button" className="btn" aria-expanded={moving} onClick={() => setMoving(!moving)}>{t('ui.manage.reschedule')}</button>
                 <button type="button" className="btn danger" onClick={() => setConfirmCancel(true)}>{t('ui.manage.cancel')}</button>
@@ -135,7 +135,7 @@ export function ManagePage() {
           )}
           {slot && (
             <button type="button" className="btn primary block" style={{ marginTop: 12 }} disabled={move.isPending} onClick={() => move.mutate()}>
-              {t('ui.manage.confirmMove', { when: `${dateLong(slot.date)}, ${hm(slot.start)} Uhr` })}
+              {t('ui.manage.confirmMove', { when: `${dateLong(slot.date)}, ${t('ui.atTime', { time: hm(slot.start) })}` })}
             </button>
           )}
           {move.error && <p className="notice error" role="alert">{errorMessage(move.error)}</p>}
@@ -145,7 +145,7 @@ export function ManagePage() {
       {confirmCancel && (
         <Dialog title={t('ui.manage.confirmCancel')} onClose={() => setConfirmCancel(false)}>
           <h2>{t('ui.manage.confirmCancel')}</h2>
-          <p>{dateLong(a.date)}, {hm(a.start)} Uhr – {a.serviceLabel}</p>
+          <p>{dateLong(a.date)}, {t('ui.atTime', { time: hm(a.start) })} – {a.serviceLabel}</p>
           {cancel.error && <p className="notice error" role="alert">{errorMessage(cancel.error)}</p>}
           <div className="row">
             <button type="button" className="btn danger" disabled={cancel.isPending} onClick={() => cancel.mutate()}>{t('ui.manage.yesCancel')}</button>

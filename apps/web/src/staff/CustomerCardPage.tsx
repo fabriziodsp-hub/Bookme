@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { api, errorMessage } from '../lib/api';
-import { dateLong, hm, formatPhone } from '../lib/format';
+import { dateLong, hm, formatPhone, intlLocale } from '../lib/format';
 import { useT } from '../lib/i18n';
 import { useSalon } from '../lib/salon';
 
@@ -16,7 +16,7 @@ interface Card {
   entries: Entry[];
 }
 
-const dt = (iso: string) => new Date(iso).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+const dt = (iso: string) => new Date(iso).toLocaleDateString(intlLocale(), { day: 'numeric', month: 'long', year: 'numeric' });
 const ACTIVE = ['requested', 'discuss', 'confirmed'];
 
 /** Client card (staff only): contact, appointment history, colour recipes, notes, allergies (with consent). */

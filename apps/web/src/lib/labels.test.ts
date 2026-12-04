@@ -4,7 +4,7 @@ import { createT } from '@salon/i18n';
 import { describe, expect, it } from 'vitest';
 import { formatDuration, makeLabels } from './labels';
 
-const t = Object.assign(createT('de'), { list: () => [] as string[], locale: 'de' as const });
+const t = Object.assign(createT('de'), { list: () => [] as string[], has: () => false, locale: 'de' as const });
 const cfg = loadSalonConfig(rawSalonConfig, '2026-01-01');
 const L = makeLabels(cfg, t);
 const svc = (id: string) => cfg.services.find((s) => s.id === id)!;

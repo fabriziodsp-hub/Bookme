@@ -5,7 +5,7 @@ import { useT } from '../lib/i18n';
 import { SalonProvider, useSalonQuery } from '../lib/salon';
 import { ThemeProvider } from '../theme/ThemeProvider';
 import { Splash } from './Splash';
-import { ViewMenu } from './ViewMenu';
+import { LanguageSelect, ViewMenu } from './ViewMenu';
 
 export function SalonLayout() {
   const { slug = '' } = useParams();
@@ -21,7 +21,7 @@ export function SalonLayout() {
   if (q.error || !q.data) {
     return (
       <main className="wrap" style={{ paddingTop: 48 }}>
-        <h1>Salon nicht gefunden</h1>
+        <h1>{t('ui.salonNotFound')}</h1>
         <p className="muted">{errorMessage(q.error)}</p>
       </main>
     );
@@ -39,6 +39,7 @@ export function SalonLayout() {
             <span>{s.profile.name}</span>
           </Link>
           <span className="spacer" />
+          <LanguageSelect />
           <ViewMenu />
         </header>
         <Outlet />

@@ -20,9 +20,9 @@ export function Result({ r, onAnother }: { r: { appointment: PublicAppointment; 
       </h1>
       <p>{t('ui.sentText')}</p>
       <dl className="kv">
-        <dt>Termin</dt>
+        <dt>{t('ui.appointment')}</dt>
         <dd>
-          <strong>{dateLong(a.date)}, {hm(a.start)} Uhr</strong> · {t('ui.endApprox', { time: hm(a.end) })}
+          <strong>{dateLong(a.date)}, {t('ui.atTime', { time: hm(a.start) })}</strong> · {t('ui.endApprox', { time: hm(a.end) })}
         </dd>
         <dt>{t('ui.step.service')}</dt>
         <dd>{a.serviceLabel}</dd>

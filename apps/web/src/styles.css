@@ -266,3 +266,7 @@ textarea { min-height: 80px; resize: vertical; }
     box-shadow: var(--ring-out), inset 0 0 0 1px var(--glow), inset 0 0 14px 2px color-mix(in srgb, var(--glow) 45%, transparent);
   }
 }
+
+/* Language switch in the header (D-073) */
+.lang-select { display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; }
+.lang-select select { width: auto; min-height: var(--target); padding: 0 28px 0 10px; border-radius: var(--pill); background: var(--surface); }

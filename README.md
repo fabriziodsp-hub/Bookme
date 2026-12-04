@@ -99,7 +99,7 @@ Set `NODE_ENV=production`, `APP_SECRET` (≥ 32 chars), `DATABASE_URL`, `PUBLIC_
 - The API runs TypeScript through `tsx` also in the container; a compiled build would start faster.
 - Tenant isolation is enforced in the application layer and tested; PostgreSQL row-level security would be a second layer.
 - Services and durations are edited in the services editor (owner: Einstellungen, platform admin: /admin, D-048). Variants, fee rules and fixed start times are not editable there yet (platform API `PUT /api/platform/tenants/{id}/services`).
-- Italian and English translations are partial (fallback to German); the language switcher is not exposed yet.
+- UI in German, English and Italian (switch in the header / "Ansicht", D-073); API error messages and e-mails are German only.
 - WhatsApp channel and SMS are not implemented beyond the interface (owner decision D-029).
 - Visual-regression baselines exist for Chromium (Android, desktop) and are machine specific: they run locally, not on the CI runner (different fonts). The iPhone profile runs on real WebKit in CI without visual baselines.
 - The WebKit run (Safari engine) exists only in CI; drag-and-drop resize was adjusted after its first CI run and still needs a green run to be confirmed.

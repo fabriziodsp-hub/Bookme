@@ -42,7 +42,7 @@ const qc = new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWin
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <I18nProvider locale="de">
+    <I18nProvider>
       <QueryClientProvider client={qc}>
         <RouterProvider router={router} />
       </QueryClientProvider>

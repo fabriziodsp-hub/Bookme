@@ -1,5 +1,4 @@
 import type { Block, LocalDate, Minute, Selection, Service } from '@salon/engine';
-import { de } from '@salon/i18n';
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { DurationBar } from '../components/DurationBar';
 import { api, ApiError, errorMessage } from '../lib/api';
@@ -58,13 +57,13 @@ export function DetailsForm(p: {
 
   function validate(): Record<string, string> {
     const e: Record<string, string> = {};
-    if (!d.firstName.trim()) e.firstName = 'Bitte Vornamen angeben.';
-    if (!d.lastName.trim()) e.lastName = 'Bitte Nachnamen angeben.';
-    if (!d.phone.trim() && !d.email.trim()) e.contact = 'Bitte Telefon oder E-Mail angeben.';
-    if (d.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) e.email = 'Bitte eine gültige E-Mail-Adresse angeben.';
-    if (d.phone.trim() && !/^[+()\d\s/-]{6,}$/.test(d.phone.trim())) e.phone = 'Bitte eine gültige Telefonnummer angeben.';
-    if (fee && !d.feeConsent) e.feeConsent = 'Bitte bestätigen Sie die Ausfallgebühr.';
-    if (!d.privacyAck) e.privacyAck = 'Bitte bestätigen Sie, dass Sie die Datenschutzhinweise gelesen haben.';
+    if (!d.firstName.trim()) e.firstName = t('ui.valid.firstName');
+    if (!d.lastName.trim()) e.lastName = t('ui.valid.lastName');
+    if (!d.phone.trim() && !d.email.trim()) e.contact = t('ui.valid.contact');
+    if (d.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) e.email = t('ui.valid.email');
+    if (d.phone.trim() && !/^[+()\d\s/-]{6,}$/.test(d.phone.trim())) e.phone = t('ui.valid.phone');
+    if (fee && !d.feeConsent) e.feeConsent = t('ui.valid.fee');
+    if (!d.privacyAck) e.privacyAck = t('ui.valid.privacy');
     return e;
   }
 
@@ -122,7 +121,7 @@ export function DetailsForm(p: {
     <form className="card accent" onSubmit={onSubmit} noValidate aria-labelledby={`${id}-h`} ref={firstErrorRef as never}>
       <h2 id={`${id}-h`}><span className="stepno">5</span>{t('ui.step.details')}</h2>
       <div className="notice" aria-live="polite">
-        <strong>{dateLong(p.slot.date)}, {hm(p.slot.start)} Uhr</strong> · {t('ui.endApprox', { time: hm(end) })}
+        <strong>{dateLong(p.slot.date)}, {t('ui.atTime', { time: hm(p.slot.start) })}</strong> · {t('ui.endApprox', { time: hm(end) })}
         <br />
         {L.service(p.sel.serviceId)}
         {p.sel.variant ? ` (${L.variant(p.sel.variant)})` : ''}
@@ -170,7 +169,7 @@ export function DetailsForm(p: {
             <div className="field" style={{ maxWidth: 260 }}>
               <label htmlFor={`${id}-bm`}>{t('ui.birthMonth')}</label>
               <select id={`${id}-bm`} value={d.birthMonth} onChange={(e) => set('birthMonth', Number(e.target.value))}>
-                {de.monthLong.map((m, i) => (
+                {t.list('monthLong').map((m, i) => (
                   <option key={m} value={i + 1}>{m}</option>
                 ))}
               </select>

@@ -1,3 +1,4 @@
+import { durationUnits } from './format';
 /**
  * Names of services, phases and variants. The salon's own name (services editor, D-048) wins
  * over the translated default; unknown keys fall back to the key itself.
@@ -12,16 +13,17 @@ type T = ReturnType<typeof useT>;
 
 /** 45 → "45 Min.", 150 → "2 Std. 30 Min.", 240 → "4 Std." */
 export function formatDuration(min: number): string {
-  if (min < 60) return `${min} Min.`;
+  const u = durationUnits();
+  if (min < 60) return `${min} ${u.min}`;
   const h = Math.floor(min / 60);
   const m = min % 60;
-  return m ? `${h} Std. ${m} Min.` : `${h} Std.`;
+  return m ? `${h} ${u.h} ${m} ${u.min}` : `${h} ${u.h}`;
 }
 
 /** 30, 45 → "30–45 Min."; 135, 150 → "2 Std. 15 Min. – 2 Std. 30 Min." */
 export function formatRange(min: number, max: number): string {
   if (min === max) return formatDuration(min);
-  return max < 60 ? `${min}–${max} Min.` : `${formatDuration(min)} – ${formatDuration(max)}`;
+  return max < 60 ? `${min}–${max} ${durationUnits().min}` : `${formatDuration(min)} – ${formatDuration(max)}`;
 }
 
 export function makeLabels(cfg: SalonConfig, t: T) {

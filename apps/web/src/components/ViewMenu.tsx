@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { useT } from '../lib/i18n';
+import { LOCALES } from '@salon/i18n';
+import { LANGUAGE_NAMES, useLocale, useT } from '../lib/i18n';
 import { DEFAULT_PREFS } from '../theme/palette';
 import { useTheme } from '../theme/ThemeProvider';
 import { Dialog } from './Dialog';
@@ -31,8 +32,19 @@ export function ViewMenu() {
 export function ViewSettings() {
   const t = useT();
   const { prefs, setPrefs, reducedMotion } = useTheme();
+  const { locale, setLocale } = useLocale();
   return (
     <>
+    <fieldset className="field" style={{ border: 0, padding: 0 }}>
+      <legend className="small muted">{t('ui.view.language')}</legend>
+      <div className="chips">
+        {LOCALES.map((l) => (
+          <button key={l} type="button" className="chip" lang={l} aria-pressed={locale === l} onClick={() => setLocale(l)}>
+            {LANGUAGE_NAMES[l]}
+          </button>
+        ))}
+      </div>
+    </fieldset>
     <fieldset className="field" style={{ border: 0, padding: 0 }}>
       <legend className="small muted">{t('ui.view.textSize')}</legend>
       <div className="chips">
@@ -63,5 +75,21 @@ export function ViewSettings() {
     </label>
     <button type="button" className="btn ghost" onClick={() => setPrefs(DEFAULT_PREFS)}>{t('ui.view.reset')}</button>
     </>
+  );
+}
+
+/** Compact language switch in the header (D-073): visible on every page, names in their own language. */
+export function LanguageSelect() {
+  const { locale, setLocale } = useLocale();
+  return (
+    <span className="lang-select">
+      <label htmlFor="lang-sel" className="sr-only">Sprache · Language · Lingua</label>
+      <span aria-hidden="true">🌐</span>
+      <select id="lang-sel" value={locale} onChange={(e) => setLocale(e.target.value as typeof locale)}>
+        {LOCALES.map((l) => (
+          <option key={l} value={l} lang={l}>{LANGUAGE_NAMES[l]}</option>
+        ))}
+      </select>
+    </span>
   );
 }
