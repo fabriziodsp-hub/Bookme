@@ -1,6 +1,7 @@
 ﻿# Online demo through a temporary Cloudflare tunnel (Windows PowerShell 5.1+ or PowerShell 7).
 #
 #   Start: double-click demo-online.cmd  (or: powershell -ExecutionPolicy Bypass -File demo-online.ps1)
+#   Tunnel only (demo already running): double-click tunnel.cmd
 #   Stop:  press Enter in this window (or Ctrl+C)
 #
 # What it does: starts the Docker demo, opens a trycloudflare.com tunnel to localhost:3000,
@@ -10,7 +11,9 @@
 # Messages are in Italian for the owner; the demo keeps demo settings (see README "Deployment").
 param(
   # Rebuild the Docker image first (after "git pull" with code changes).
-  [switch]$Build
+  [switch]$Build,
+  # Only open the tunnel: the demo must already be running (no "docker compose up" of the whole stack).
+  [switch]$TunnelOnly
 )
 
 # 'Continue', not 'Stop': in Windows PowerShell 5.1 redirected stderr of native tools (docker) would
@@ -79,10 +82,15 @@ if (-not $cloudflared) {
 try {
   # 2. Start the demo locally (without an old override, so the first start is plain localhost)
   if (Test-Path -LiteralPath $override) { Remove-Item -LiteralPath $override }
-  Say '1/4  Avvio della demo in Docker...'
-  if ($Build) { docker compose up --build -d } else { docker compose up -d }
-  if ($LASTEXITCODE -ne 0) { Fail 'docker compose non è partito. Guarda i messaggi qui sopra.' }
-  if (-not (Wait-Healthy 180)) { Fail 'L''app non risponde su http://localhost:3000. Controlla i Logs del container "app" in Docker Desktop.' }
+  if ($TunnelOnly) {
+    Say '1/4  Controllo che la demo sia già accesa...'
+    if (-not (Wait-Healthy 10)) { Fail 'La demo non è accesa su http://localhost:3000. Avviala prima (demo-online.cmd oppure "docker compose up -d") e rilancia.' }
+  } else {
+    Say '1/4  Avvio della demo in Docker...'
+    if ($Build) { docker compose up --build -d } else { docker compose up -d }
+    if ($LASTEXITCODE -ne 0) { Fail 'docker compose non è partito. Guarda i messaggi qui sopra.' }
+    if (-not (Wait-Healthy 180)) { Fail 'L''app non risponde su http://localhost:3000. Controlla i Logs del container "app" in Docker Desktop.' }
+  }
 
   # 3. Open the tunnel and read its public address from the log
   Say '2/4  Apertura del tunnel...'
