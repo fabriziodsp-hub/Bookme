@@ -36,7 +36,7 @@ In totale **233 test automatici verdi** (motore 94, web 27, API 46, e2e 66 + 6 s
 
 ## Novità del 10 novembre 2026
 
-- GitHub riallineato allo zip completo, CI verde (lint, tipi, test motore/web/API, e2e, Lighthouse).
+- Codice spostato nel repository pubblico `fabriziodsp-hub/bookme` (un commit iniziale, senza la cronologia di sviluppo precedente), CI verde (lint, tipi, test motore/web/API, e2e, Lighthouse), `main` protetto.
 - Docker verificato sul PC Windows; il progetto ora si trova fuori da OneDrive (`%USERPROFILE%\Claude GitHub\Bookme`), collegato a GitHub.
 - `Dockerfile`: `pnpm` resta dentro l'immagine, l'app si avvia anche offline.
 - **Leistungen & Dauern** (D-048): titolare e gestore della piattaforma modificano nome, Damen/Herren, "nur ab 18", passaggi e durate. Gli appuntamenti già presi non cambiano; un servizio con appuntamenti si può solo nascondere. Le durate mostrate nella prenotazione ora si calcolano dai dati.
@@ -65,7 +65,7 @@ Domande ancora aperte per il titolare: A-07 (rimandata), A-01 asciugatura inclus
 
 ### B. Verifiche non ancora fatte
 
-1. ✅ **GitHub + CI:** repository creato, CI verde il 7 novembre 2026 (inclusi i test su Safari/WebKit). Il 10 novembre 2026 GitHub è stato riallineato allo zip di riferimento (tolti i file finiti nella radice, aggiunti quelli mancanti): CI di nuovo verde. I confronti visivi dei calendari girano solo in locale (foto di riferimento legate al computer).
+1. ✅ **GitHub + CI:** repository creato, CI verde il 7 novembre 2026 (inclusi i test su Safari/WebKit). Dal 10 novembre 2026 il codice è nel repository pubblico `fabriziodsp-hub/bookme`; `main` accetta solo pull request con CI verde. I confronti visivi dei calendari girano solo in locale (foto di riferimento legate al computer).
 2. ✅ **Docker:** `docker compose up --build` verificato il 10 novembre 2026, sia nella sandbox sia sul PC Windows del titolare (Docker Desktop). Corretto il `Dockerfile`: l'app ora parte anche senza internet (prima scaricava `pnpm` a ogni avvio).
 3. **Telefoni reali:** un iPhone e un Android, flusso cliente e calendario del personale.
 4. **Lettori di schermo:** VoiceOver, TalkBack, NVDA (checklist in `docs/accessibility.md`).
@@ -94,24 +94,19 @@ Domande ancora aperte per il titolare: A-07 (rimandata), A-01 asciugatura inclus
 ## Come procedere (ordine consigliato)
 
 1. **Questa settimana:** chiudere col titolare le 5 domande aperte della sezione A e far vedere il nuovo calcolo della penale.
-2. **Subito dopo:** creare il repo GitHub, fare il push e far girare la CI (B1). Poi provare Docker (B2).
+2. ✅ **Fatto:** repository GitHub con CI (B1) e Docker verificato (B2).
 3. **In parallelo:** avviare la revisione legale (C1–C3). È la cosa con i tempi più lunghi e non dipende dal codice.
 4. **Sviluppo:** modulo admin per servizi e durate (D1), poi deploy di staging (D2) per un test reale con il primo salone.
 5. **Prima del lancio:** test su telefoni reali e lettori di schermo (B3–B4), e-mail reali (B5), dati reali del salone (C6).
 
-## Come mettere il progetto su GitHub (B1) e provare Docker (B2)
+## Come provare il progetto con Docker (B2)
 
-Versione senza terminale per GitHub: file `salon-booking-per-github.zip` (contiene la cronologia Git).
-1. Installare **GitHub Desktop** (desktop.github.com) e accedere con l'account GitHub.
-2. Estrarre lo zip in Documenti → cartella `salon-booking`.
-3. GitHub Desktop → File → Add local repository → scegliere la cartella → Add repository.
-4. Publish repository → spuntare "Keep this code private" → Publish.
-5. Su github.com → repository → scheda **Actions**: aspettare la spunta verde (15–20 min).
-
-Docker: installare Docker Desktop, avviarlo, aprire il Terminale nella cartella del progetto (`%USERPROFILE%\Claude GitHub\Bookme`) ed eseguire `docker compose up --build`; poi aprire `http://localhost:3000/salon-beispiel`. Per fermare: Ctrl+C, poi `docker compose down`.
+1. Scaricare il codice: `git clone https://github.com/fabriziodsp-hub/bookme.git` (oppure, se la cartella c'è già, `git pull`).
+2. Avviare Docker Desktop, aprire il Terminale nella cartella del progetto (`%USERPROFILE%\Claude GitHub\Bookme`) ed eseguire `docker compose up -d --build`; poi aprire `http://localhost:3000/salon-beispiel`.
+3. Per fermare: `docker compose down` (senza `-v`, così i dati restano).
 
 ## Come riprendere il lavoro in una nuova sessione
 
-- Il codice completo è in `salon-booking.zip`. Per la cronologia completa usare `git clone salon-booking.bundle salon-booking`.
+- Il codice è su GitHub: `git clone https://github.com/fabriziodsp-hub/bookme.git`. Le modifiche passano da una pull request; `main` accetta il merge solo con la CI verde.
 - Avvio locale: `pnpm install && pnpm seed && pnpm dev`, poi aprire `http://localhost:5173/salon-beispiel`.
 - Convenzioni e comandi di test: `CLAUDE.md`. Decisioni: `docs/decisions.md`. Requisito → test: `docs/traceability.md`.
