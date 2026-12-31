@@ -13,9 +13,8 @@
 | Data | Why | Retention |
 |---|---|---|
 | First/last name, phone and/or e-mail | booking, confirmation, change, reminder | anonymised 12 months after the last appointment (`retentionMonths`); with an open fee claim until the claim is time-barred (see below) |
-| "Volljährig ja/nein" | health-related service restriction | with the appointment |
 | Colour notes (optional, ≤ 500 chars) | time planning | with the appointment; removed on anonymisation |
-| Age-check **outcome only** | proof the check happened | with the appointment; no ID data is ever stored |
+| Preferred team member (optional, public team only) | client wish | with the appointment |
 | Fee consent timestamp + wording version | proof of the agreement | with the appointment |
 | Birth **month** (opt-in, adults only) | birthday discount | until opt-out / anonymisation |
 | IP address | rate limiting in memory only | not persisted |
@@ -25,7 +24,7 @@
 
 Legal bases: Art. 6(1)(b) for bookings and transactional messages; Art. 6(1)(a) for the birthday offer (consent, opt-out link in every offer e-mail, § 7 UWG); Art. 6(1)(f) for abuse protection.
 
-No trackers, no third-party scripts, fonts or CDNs. The only browser storage on the client side holds the visitor's own view settings and the "splash seen" flag (§ 25 Abs. 2 Nr. 2 TDDDG – requested functionality). Staff use a strictly necessary session cookie. Staff devices also keep the calendar view ("Ganzer Tag"/"Klassisch", D-060) and, after "Profil wechseln", the colleague's user name until the login page has shown it (sessionStorage, D-055) – both requested functionality, nothing sent anywhere.
+No trackers, no third-party scripts, fonts or CDNs. The only browser storage on the client side holds the visitor's own view settings, the chosen language (`salon.lang`, D-073) and the "splash seen" flag (§ 25 Abs. 2 Nr. 2 TDDDG – requested functionality). Staff use a strictly necessary session cookie. Staff devices also keep the calendar view ("Ganzer Tag"/"Klassisch", D-060) and, after "Profil wechseln", the colleague's user name until the login page has shown it (sessionStorage, D-055) – both requested functionality, nothing sent anywhere.
 
 Rights: export (Art. 15) and anonymisation (Art. 17) are available to the salon owner in the client search.
 
@@ -46,7 +45,7 @@ Sources: IHK Karlsruhe (BEG IV, 8 years for Buchungsbelege), ZDH/Handwerkskammer
 
 ## Consent at booking – what is (not) needed (owner request 2026-11-07)
 
-- **Booking data does not need consent.** The legal basis is the contract (Art. 6(1)(b)). Asking for "consent" would be wrong: consent can be withdrawn at any time, the booking cannot depend on it. What is required is **information** (Art. 13). The booking form therefore has a mandatory checkbox *"Ich habe die Datenschutzhinweise gelesen"*; the timestamp and the text version (`privacy-v2-2026-11`) are stored on the client.
+- **Booking data does not need consent.** The legal basis is the contract (Art. 6(1)(b)). Asking for "consent" would be wrong: consent can be withdrawn at any time, the booking cannot depend on it. What is required is **information** (Art. 13). The booking form therefore has a mandatory checkbox *"Ich habe die Datenschutzhinweise gelesen"*; the timestamp and the text version (`privacy-v3-2026-12`) are stored on the client.
 - **Cookies:** clients get no cookies and no tracking. Only their own view settings are kept in the browser (§ 25(2) Nr. 2 TDDDG, requested by the user); staff use a strictly necessary session cookie. **No cookie banner is needed.** Adding analytics or third-party embeds later would change this.
 - **Allergies are health data** (Art. 9). They are stored only after staff confirm the client's explicit consent; the salon keeps the written consent. Withdrawal deletes the notes. A consent form for the salon should be drafted with the lawyer.
 
@@ -86,3 +85,11 @@ Required fields (§ 5 DDG) are prepared from the salon profile; for Friseure add
 - **Online demo (tunnel):** traffic passes through Cloudflare (US company, EU–US Data Privacy Framework). Fine for a demo with invented data; not for real client data. The demo passwords are public – anyone with the link can change the demo data (reset: `docker compose down -v`, then start again).
 - **Still open before going live:** Impressum and Datenschutz placeholders (`[Plattformbetreiber]`, `[Anbieter ergänzen]`, Verbraucherstreitbeilegung `[prüfen]`), EU hosting and e-mail provider with AVV, lawyer review of the fee clause (§ 309 Nr. 5 BGB) and the allergy consent form, retention A-07, BFSG question for the platform operator.
 - **Correct as it is:** no link to the EU online dispute resolution platform (the platform was shut down in July 2025, so the old link duty no longer applies); no cookie banner needed (no tracking, only necessary storage); birthday offers only with recorded consent and an unsubscribe link.
+
+## Review 2026-12-31 (20-point website check, not legal advice)
+
+- **Fixed:** the Datenschutzerklärung still described the removed age question and ID check (D-062), did not mention the preferred team member, the language setting or staff notes to the client, and said birthday offers were "adults only" while the opt-in asks for 16+. Text updated, version `privacy-v3-2026-12`.
+- **Added:** "Erklärung zur Barrierefreiheit" (`/:slug/barrierefreiheit`, D-074) – template; the BFSG scope for the operator and the market surveillance contact (MLBF) must be checked.
+- **Changed:** price note on the home page – "Endpreise inkl. MwSt.; ab-Preise nach Haarlänge und Aufwand" instead of "Richtwerte" (§ 3 PAngV: total prices). The salon's price list in the shop (§ 12 PAngV) is unchanged.
+- **Open for the lawyer:** right of withdrawal (§ 312g BGB) for appointments requested online and confirmed by e-mail, and its effect on the Balayage fee; AGB/fee wording (§ 309 Nr. 5 BGB); Impressum data (Handwerksrolle, USt-ID, operator); hosting/e-mail AVV.
+- **Checked, fine:** no cookies/trackers/analytics/third-party embeds or fonts for clients (no banner needed); no reviews or superlative claims; no stock images (only the salon's own logo); form consents recorded with version; WCAG 2.2 AA automated tests.

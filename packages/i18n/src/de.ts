@@ -81,6 +81,7 @@ export const de = {
     minutes: '{n} Min.',
     from: 'ab',
     impressum: 'Impressum',
+    accessibility: 'Barrierefreiheit',
     privacy: 'Datenschutz',
     callUs: 'Telefon: {phone}',
     view: {
@@ -221,7 +222,7 @@ export const de = {
     book: 'Termin buchen',
     call: 'Anrufen',
     services: 'Leistungen & Preise',
-    servicesIntro: 'Dauer inklusive aller Schritte. Preise sind Richtwerte.',
+    servicesIntro: 'Dauer inklusive aller Schritte. Alle Preise sind Endpreise inkl. MwSt.; „ab“-Preise richten sich nach Haarlänge und Aufwand.',
     hours: 'Öffnungszeiten',
     about: 'Über uns',
     team: 'Unser Team',

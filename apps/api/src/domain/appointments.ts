@@ -47,7 +47,7 @@ const OPEN: readonly Status[] = ['requested', 'discuss', 'confirmed'];
 /** Version of the fee consent text stored with each consent (proof). */
 export const FEE_CONSENT_VERSION = 'fee-v1';
 /** Version of the privacy notice text (Datenschutzhinweise) the client acknowledged. */
-export const PRIVACY_NOTICE_VERSION = 'privacy-v2-2026-11';
+export const PRIVACY_NOTICE_VERSION = 'privacy-v3-2026-12';
 
 export function feeConsentText(amountCents: number, hours: number): string {
   const euro = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0 }).format(amountCents / 100);

@@ -72,6 +72,7 @@ export const en: Messages = {
     minutes: '{n} min.',
     from: 'from',
     impressum: 'Legal notice',
+    accessibility: 'Accessibility',
     privacy: 'Privacy',
     callUs: 'Phone: {phone}',
     view: {
@@ -213,7 +214,7 @@ export const en: Messages = {
     book: 'Book an appointment',
     call: 'Call',
     services: 'Services & prices',
-    servicesIntro: 'Duration including all steps. Prices are guide prices.',
+    servicesIntro: 'Duration including all steps. All prices are final prices incl. VAT; “from” prices depend on hair length and effort.',
     hours: 'Opening hours',
     about: 'About us',
     team: 'Our team',

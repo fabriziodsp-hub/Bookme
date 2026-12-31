@@ -48,6 +48,7 @@ export function SalonLayout() {
           <a href={`tel:${s.profile.phone}`}>{t('ui.callUs', { phone: s.profile.phoneDisplay })}</a>
           <Link to={`/${slug}/impressum`}>{t('ui.impressum')}</Link>
           <Link to={`/${slug}/datenschutz`}>{t('ui.privacy')}</Link>
+          <Link to={`/${slug}/barrierefreiheit`}>{t('ui.accessibility')}</Link>
         </footer>}
       </ThemeProvider>
     </SalonProvider>
