@@ -44,7 +44,7 @@ test.describe('accessibility (axe, WCAG 2.2 AA)', () => {
 
   test('legal pages and login', async ({ page }) => {
     await noSplash(page);
-    for (const p of ['impressum', 'datenschutz', 'team']) {
+    for (const p of ['impressum', 'datenschutz', 'barrierefreiheit', 'team']) {
       await page.goto(`/${SLUG}/${p}`);
       await audit(page, p);
     }

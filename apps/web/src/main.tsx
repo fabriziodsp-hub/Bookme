@@ -7,7 +7,7 @@ import { HomePage } from './home/HomePage';
 import { SalonLayout } from './components/SalonLayout';
 import { Home } from './Home';
 import { I18nProvider } from './lib/i18n';
-import { Impressum, Privacy } from './legal/Legal';
+import { Accessibility, Impressum, Privacy } from './legal/Legal';
 import { ManagePage } from './manage/ManagePage';
 import { RouteError, SalonAdminRedirect } from './NotFound';
 import { UnsubscribePage } from './manage/UnsubscribePage';
@@ -32,6 +32,7 @@ const router = createBrowserRouter([
       { path: 'abmelden/:token', element: <UnsubscribePage /> },
       { path: 'impressum', element: <Impressum /> },
       { path: 'datenschutz', element: <Privacy /> },
+      { path: 'barrierefreiheit', element: <Accessibility /> },
       { path: 'team/*', element: lazyEl(<StaffApp />) },
       { path: 'admin', element: <SalonAdminRedirect /> },
     ],

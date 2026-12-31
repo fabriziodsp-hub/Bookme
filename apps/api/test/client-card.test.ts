@@ -47,7 +47,7 @@ describe('privacy notice acknowledgement (Art. 13 DSGVO)', () => {
     const card = await call(app, 'GET', `/api/staff/customers/${cid}`, undefined, asStaff(sid));
     expect(card.json.customer.privacyAckAt).toBeTruthy();
     const { rows } = await db().query('SELECT privacy_ack_version FROM customer');
-    expect(rows[0].privacy_ack_version).toMatch(/^privacy-v2/);
+    expect(rows[0].privacy_ack_version).toMatch(/^privacy-v3/);
   });
 });
 

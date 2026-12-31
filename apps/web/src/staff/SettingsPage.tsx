@@ -543,6 +543,7 @@ export function LegalLinks() {
     <nav className="row small" aria-label={t('staff.set.legal')} style={{ marginTop: 8 }}>
       <Link className="contact-link" to={`/${slug}/impressum`}>{t('ui.impressum')}</Link>
       <Link className="contact-link" to={`/${slug}/datenschutz`}>{t('ui.privacy')}</Link>
+      <Link className="contact-link" to={`/${slug}/barrierefreiheit`}>{t('ui.accessibility')}</Link>
     </nav>
   );
 }

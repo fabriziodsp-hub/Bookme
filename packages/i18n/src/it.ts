@@ -72,6 +72,7 @@ export const it: Messages = {
     minutes: '{n} min',
     from: 'da',
     impressum: 'Note legali',
+    accessibility: 'Accessibilità',
     privacy: 'Privacy',
     callUs: 'Telefono: {phone}',
     view: {
@@ -213,7 +214,7 @@ export const it: Messages = {
     book: 'Prenota un appuntamento',
     call: 'Chiama',
     services: 'Servizi e prezzi',
-    servicesIntro: 'Durata comprensiva di tutte le fasi. I prezzi sono indicativi.',
+    servicesIntro: 'Durata comprensiva di tutte le fasi. Tutti i prezzi sono prezzi finali IVA inclusa; i prezzi “da” dipendono dalla lunghezza dei capelli e dal lavoro.',
     hours: 'Orari di apertura',
     about: 'Chi siamo',
     team: 'Il nostro team',
